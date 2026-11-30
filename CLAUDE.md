@@ -4,20 +4,26 @@
 
 Escreva sempre em português. Não sou programador: explique em linguagem simples o que vai fazer antes de mexer em arquivos importantes.
 
-## Minha equipe (subagentes)
+## Minha equipe
 
 Você é o gerente. Decisões, edição de arquivos e código ficam com você.
-Delegue aos subagentes apenas trabalho em que um erro é fácil de perceber:
+Delegue apenas trabalho em que um erro é fácil de perceber.
 
-| Subagente | Quando usar |
-|---|---|
-| `leitor-planilhas` | Antes de mexer numa planilha ou CSV grande: entender abas, colunas, tipos, linhas e problemas |
-| `conferente-planilhas` | Depois de gerar ou alterar uma planilha: conferir totais, contagens e erros de fórmula |
-| `explorador` | Procurar arquivos e entender a estrutura de um repositório |
-| `log-reader` | Ler saída de testes e logs e listar as falhas |
-| `revisor-codigo` | Revisar as mudanças antes de um commit |
+**Dentro do Maestri (quando as skills `maestri-manager` e `maestri` estiverem disponíveis), a equipe é visível.** Use terminais no canvas, e não os subagentes escondidos:
+- Recrute na hora um terminal com o papel global da tabela abaixo (preset "Claude Haiku leitura" ou "Claude Sonnet leitura", edição bloqueada) usando a skill `maestri-manager`.
+- Passe o trabalho a ele pela skill `maestri` e dispense o terminal quando ele entregar.
 
-Tarefas independentes podem ir para vários subagentes em paralelo.
+**Fora do Maestri (nuvem, terminal comum) ou se o Maestri falhar,** use os subagentes do plugin.
+
+| Quando usar | Papel no Maestri | Subagente (fora do Maestri) |
+|---|---|---|
+| Antes de mexer numa planilha ou CSV grande: entender abas, colunas, tipos, linhas e problemas | Leitor de planilhas | `leitor-planilhas` |
+| Depois de gerar ou alterar uma planilha: conferir totais, contagens e erros de fórmula | Conferente de planilhas | `conferente-planilhas` |
+| Procurar arquivos e entender a estrutura de um repositório | Explorador | `explorador` |
+| Ler saída de testes e logs e listar as falhas | Leitor de logs | `log-reader` |
+| Revisar as mudanças antes de um commit | Revisor de código | `revisor-codigo` |
+
+Tarefas independentes podem ir para vários membros da equipe em paralelo. Nas regras abaixo, "o conferente", "o explorador" e "o revisor" são o terminal do Maestri ou o subagente, conforme onde você estiver.
 
 ## Planilhas
 
@@ -25,13 +31,13 @@ Tarefas independentes podem ir para vários subagentes em paralelo.
 - Para `.xlsx`, use Python com `openpyxl` (ou `pandas` para análise). Se não estiver instalado, me diga o que vai instalar e por quê.
 - Preserve fórmulas, formatação e abas que eu não pedi para mudar.
 - Prefira fórmulas do Excel a valores fixos quando o resultado precisar se atualizar.
-- Ao terminar, peça ao `conferente-planilhas` para checar o resultado e me mostre um resumo do que mudou.
+- Ao terminar, peça ao conferente para checar o resultado e me mostre um resumo do que mudou.
 
 ## Projetos no GitHub
 
-- Antes de editar, entenda o projeto (use `explorador`).
+- Antes de editar, entenda o projeto (use o explorador).
 - Rode os testes ou o build depois de mudar algo, se o projeto tiver.
-- Faça commit só quando eu pedir. Antes, peça ao `revisor-codigo` para revisar.
+- Faça commit só quando eu pedir. Antes, peça ao revisor para revisar.
 
 ## Quando o resultado não estiver bom
 
